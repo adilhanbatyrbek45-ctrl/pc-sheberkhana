@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ПК Шеберхана — компьютер құрастыр, ҰБТ-ға дайындал</title>
+<meta name="description" content="Компьютер құрылғылары мен жад түрлерін 3D шеберханада компьютер жинап үйрен. Информатика, ҰБТ.">
+<meta name="theme-color" content="#17404E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FFB547'/%3E%3Crect x='18' y='18' width='28' height='28' rx='4' fill='none' stroke='%2317404E' stroke-width='5'/%3E%3Cpath d='M26 10v8M38 10v8M26 46v8M38 46v8M10 26h8M10 38h8M46 26h8M46 38h8' stroke='%2317404E' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css?v=1">
+</head>
+<body>
+
+<!-- Басты бет -->
+<section id="home" class="screen">
+  <div class="homeL">
+    <div class="logo">
+      <div class="mark"><svg viewBox="0 0 32 32" fill="none" stroke="#17404E" stroke-width="2.6" stroke-linecap="round"><rect x="9" y="9" width="14" height="14" rx="2"/><path d="M13 4v5M19 4v5M13 23v5M19 23v5M4 13h5M4 19h5M23 13h5M23 19h5"/></svg></div>
+      <span>ПК ШЕБЕРХАНА<br>ИНФОРМАТИКА · ҰБТ</span>
+    </div>
+    <h1 class="hero">Компьютерді<em>өзің жина.</em></h1>
+    <p class="heroSub">Тапсырыс берушілер келеді, бюджет шектеулі, ал әр бөлшек өз ұясын күтіп тұр. Жина, қос, BIOS-тан өткіз — компьютер құрылғыларын қолмен үйрен.</p>
+    <div class="menu">
+      <button class="btn primary" id="mOrders">Тапсырыстар <small id="mOrdersS"></small></button>
+      <button class="btn" id="mRepair">Жөндеу шеберханасы <small id="mRepairS"></small></button>
+      <button class="btn" id="mCodex">Анықтамалық <small id="mCodexS"></small></button>
+      <button class="btn" id="mQuiz">Сынақ: 15 сұрақ <small id="mQuizS"></small></button>
+      <button class="btn ghost" id="mFree">Еркін құрастыру <small>бюджетсіз</small></button>
+    </div>
+    <div class="homeStats" id="homeStats"></div>
+  </div>
+  <div class="homeR">
+    <div class="stage spin" id="heroStage"><div class="cam"><div class="world"></div></div></div>
+  </div>
+</section>
+
+<!-- Тапсырыстар -->
+<section id="orders" class="screen">
+  <div class="top"><div class="l"><button class="btn icon ghost" data-go="home" aria-label="Артқа">←</button><h2>Тапсырыстар тақтасы</h2></div><span class="chip" id="rankChip"></span></div>
+  <div class="wrap">
+    <p class="muted" style="margin:0 0 18px;max-width:720px">Әр клиенттің өз талабы мен бюджеті бар. Тапсырысты орындасаң — келесісі ашылады. ★ — талаптар орындалды, ★★ — конфигурация теңгерілген, ★★★ — сұрақтарға да дұрыс жауап бердің.</p>
+    <div class="orders" id="orderList"></div>
+  </div>
+</section>
+
+<!-- Жөндеу тізімі -->
+<section id="repairs" class="screen">
+  <div class="top"><div class="l"><button class="btn icon ghost" data-go="home" aria-label="Артқа">←</button><h2>Жөндеу шеберханасы</h2></div><span class="chip" id="repChip"></span></div>
+  <div class="wrap">
+    <p class="muted" style="margin:0 0 18px;max-width:720px">Клиент белгісін айтады. Сен 3D-де ақаулы бөлшекті тауып, дұрыс шешімді таңдайсың.</p>
+    <div class="orders" id="repairList"></div>
+  </div>
+</section>
+
+<!-- Жұмыс орны -->
+<section id="work" class="screen">
+  <div class="workL">
+    <div class="stage" id="stage"><div class="cam"><div class="world" id="caseWorld"></div><div class="world hidden" id="deskWorld"></div></div></div>
+    <div class="stageUI tl"><button class="btn icon" id="wBack" aria-label="Шығу">←</button>
+      <div class="seg" role="group" aria-label="Көрініс"><button id="vCase" aria-pressed="true">Жүйелік блок</button><button id="vDesk" aria-pressed="false">Үстел</button></div></div>
+    <div class="stageUI br"><button class="btn icon" id="rotL" aria-label="Солға бұру">⟲</button><button class="btn icon" id="rotR" aria-label="Оңға бұру">⟳</button><button class="btn icon" id="zIn" aria-label="Жақындату">＋</button><button class="btn icon" id="zOut" aria-label="Алыстату">－</button></div>
+    <div class="stageUI bl"><span class="chip mono" id="hintChip">Сүйреп бұр · ұяны бас</span></div>
+    <div class="placingBar" id="placingBar"><span id="placingTxt"></span><button class="btn sm" id="placingCancel">Болдырмау</button></div>
+  </div>
+  <aside class="workR">
+    <div class="wHead" id="wHead"></div>
+    <div class="wBody" id="wBody"></div>
+    <div class="wFoot" id="wFoot"></div>
+  </aside>
+</section>
+
+<!-- Нәтиже -->
+<section id="result" class="screen">
+  <div class="top"><div class="l"><button class="btn icon ghost" data-go="orders" aria-label="Артқа">←</button><h2 id="resTitle">Нәтиже</h2></div></div>
+  <div class="wrap" id="resBox"></div>
+</section>
+
+<!-- Анықтамалық -->
+<section id="codex" class="screen">
+  <div class="top"><div class="l"><button class="btn icon ghost" data-go="home" aria-label="Артқа">←</button><h2>Анықтамалық</h2></div><span class="chip" id="codexChip"></span></div>
+  <div class="wrap" id="codexBox"></div>
+</section>
+
+<!-- Сынақ -->
+<section id="quiz" class="screen">
+  <div class="top"><div class="l"><button class="btn icon ghost" data-go="home" aria-label="Артқа">←</button><h2 id="quizTitle">Сынақ</h2></div><span class="chip mono" id="quizProg"></span></div>
+  <div class="wrap" style="max-width:720px" id="quizBox"></div>
+</section>
+
+<div id="post"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/parts.js?v=1"></script>
+<script src="data/codex.js?v=1"></script>
+<script src="data/questions.js?v=1"></script>
+<script src="assets/three-css.js?v=1"></script>
+<script src="assets/game.js?v=1"></script>
+</body>
+</html>
